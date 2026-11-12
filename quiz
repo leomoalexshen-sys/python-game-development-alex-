@@ -1,0 +1,27 @@
+import pgzrun
+
+WIDTH = 1000
+HEIGHT = 659
+
+qnum = 0
+
+message = "Welcome to the Quiz Game! You are on question " + str(qnum) + " out of 10. "
+
+mbox = Rect(0, 0, 1000, 159)
+qbox = Rect(30, 159, 940, 141)
+
+abox1 = Rect(30, 300, 450, 50)
+abox2 = Rect(30, 379, 450, 50)
+abox3 = Rect(520, 300, 450, 50)
+abox4 = Rect(520, 379, 450, 50)
+
+def draw():
+    screen.blit("background", (0, 0))
+    screen.draw.text(message, (30, 30), color="white", fontsize=30)
+    screen.draw.rect(qbox, color="yellow")
+    screen.draw.rect(abox1, color="green")
+    screen.draw.rect(abox2, color="green")
+    screen.draw.rect(abox3, color="green")
+    screen.draw.rect(abox4, color="green")
+
+pgzrun.go()
