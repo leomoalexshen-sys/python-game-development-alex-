@@ -3,7 +3,7 @@ import pgzrun
 WIDTH = 1000
 HEIGHT = 659
 
-qnum = 1
+qnum = 0
 time_left = 10
 count = 0
 
@@ -67,9 +67,15 @@ def game_over():
     global gameover, time_left, message
     time_left = 0
     if qnum == 10:
-        message = ["WOW YOU COMPLETED THE QUIZ! WELL DONE!!!"]
+        message = "WOW YOU COMPLETED THE QUIZ! WELL DONE!!!"
     else:
-        message = ["Game Over! You are on question " + str(qnum) + " out of 10. Better luck next time!"]
+        message = "Game Over! You finished question " + str(qnum) + " out of 10. Better luck next time!"
+    gameover = True
+
+def game_completed():
+    global gameover, time_left, message
+    time_left = 0
+    message = "WOW YOU COMPLETED THE QUIZ! WELL DONE!!!"
     gameover = True
 
 def next_level():
@@ -86,7 +92,10 @@ def on_mouse_down(pos):
     for c in abox:
         if c.collidepoint(pos):
             if theoption == int(question[5]):
-                next_level()
+                if qnum == 10:
+                    game_completed()
+                else:
+                    next_level()
             else:
                 game_over()
         theoption += 1
