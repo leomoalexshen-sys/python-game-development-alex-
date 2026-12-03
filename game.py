@@ -66,8 +66,10 @@ def read_next():
 def game_over():
     global gameover, time_left, message
     time_left = 0
-    msg = "Game Over! You are on question " + str(qnum) + " out of 10. WELL DONE!!!"
-    message = [msg]
+    if qnum == 10:
+        message = ["WOW YOU COMPLETED THE QUIZ! WELL DONE!!!"]
+    else:
+        message = ["Game Over! You are on question " + str(qnum) + " out of 10. Better luck next time!"]
     gameover = True
 
 def next_level():
@@ -76,6 +78,8 @@ def next_level():
         time_left = 10
         message = "Welcome to the Quiz Game! You are on question " + str(qnum) + " out of 10."
         question = read_next()
+    else:
+        game_over()
 
 def on_mouse_down(pos):
     theoption = 1
