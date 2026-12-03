@@ -3,7 +3,7 @@ import pgzrun
 WIDTH = 1000
 HEIGHT = 659
 
-qnum = 0
+qnum = 1
 time_left = 10
 count = 0
 
@@ -66,7 +66,8 @@ def read_next():
 def game_over():
     global gameover, time_left, message
     time_left = 0
-    message = "Game Over! You are on question " + str(qnum) + " out of 10. GOOD JOB!!!"
+    msg = "Game Over! You are on question " + str(qnum) + " out of 10. WELL DONE!!!"
+    message = [msg]
     gameover = True
 
 def next_level():
